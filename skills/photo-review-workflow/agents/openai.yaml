@@ -1,0 +1,6 @@
+interface:
+  display_name: "Photo Review Workflow"
+  short_description: "Score and sort camera JPG shoots"
+  default_prompt: "Use $photo-review-workflow to organize and aesthetically score this photo folder, then export review tables and rating folders."
+policy:
+  allow_implicit_invocation: true

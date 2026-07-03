@@ -1,0 +1,4 @@
+interface:
+  display_name: "SVG Board Generator"
+  short_description: "生成多模板、多风格的可控 SVG 图并导出 PNG 预览"
+  default_prompt: "Use $svg-board-generator to create a document-ready diagram. Choose template and style explicitly, then export SVG/HTML/PNG previews."

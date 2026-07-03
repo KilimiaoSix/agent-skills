@@ -1,0 +1,4 @@
+interface:
+  display_name: "Autonomous Multi-Agent Development"
+  short_description: "Parallel dev workflow for complex tasks"
+  default_prompt: "Use $autonomous-multi-agent-development to break down this complex engineering task, execute with minimal interruption, verify locally, and report the outcome."

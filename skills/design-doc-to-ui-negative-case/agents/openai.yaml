@@ -1,0 +1,4 @@
+interface:
+  display_name: "DesignDocToUI 反面案例"
+  short_description: "Create UI anti-pattern prototypes from requirements"
+  default_prompt: "Use $design-doc-to-ui-negative-case to turn this requirements document into contrastive UI prototype directions and a design note."

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Spec Engineering Discipline"
+  short_description: "Spec-first workflow for serious code changes"
+  default_prompt: "Use $enforce-engineering-discipline to handle this feature, bug fix, refactor, review, or test work with OpenSpec-first discipline and manual Spec fallback if needed."
