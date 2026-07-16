@@ -2,6 +2,8 @@
 
 End-to-end transformations: vague user input → final `/goal` command. Use these as reference when the user's case is ambiguous about how to fill a section.
 
+Examples demonstrate task-specific choices, not default restrictions. Reuse only boundaries that are supported by the current user's request or project evidence, preserve the model freedoms required by `SKILL.md`, and keep the complete final response within 4,000 characters.
+
 Each example shows:
 1. User's initial vague request
 2. Skill's interview questions
@@ -241,9 +243,10 @@ Stop if:
 ```
 
 **几个填空提示**：
-- Done when 至少 3 项，每项要 cite 一个文件 / 命令 / 测试
-- Stop if 至少 3 项，每项要可机械检测
+- Done when 使用足以证明结果的文件 / 命令 / 测试证据，不按固定数量凑项
+- Stop if 只写需要新授权、需求冲突、重大不可逆风险或确实无法继续的条件；没有就省略
 - 避免 "改进 / 优化 / 全部 / 彻底" 这类虚词
+- 不限定模型的工具、实现路径、任务拆分、重试或必要的关联文件修改，除非存在明确依据
 - Token budget 默认不写；只有你明确提供或要求推荐时，才在 Stop if 后追加
 
 如果你写完想让我 review，把它贴给我，我会指出 audit 友好度问题。

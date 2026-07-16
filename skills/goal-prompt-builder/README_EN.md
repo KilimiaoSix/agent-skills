@@ -1,66 +1,73 @@
 # goal-prompt-builder for Codex
 
-Codex skill for drafting audit-friendly `/goal` commands for Codex CLI 0.128+.
+Create concise, audit-friendly `/goal` commands for Codex CLI 0.128+ without unnecessarily restricting the model's capabilities.
 
 [简体中文](README.md) · English
 
-This is a Codex-format adaptation of win4r's `goal-prompt-builder` skill. It keeps the original workflow, scenario templates, project defaults, and examples, while converting the main skill instructions and metadata to Codex's `SKILL.md` + `agents/openai.yaml` format.
-
 ## What It Does
 
-- Turns fuzzy long-running task requests into copy-pasteable `/goal` commands.
-- Uses the Objective / Scope / Constraints / Done when / Stop if structure, with token budget included only when explicitly requested or supplied.
-- Detects common project types from local files.
-- Reads project rules such as `AGENTS.md` and `CLAUDE.md` when present.
-- Pushes back on vague goals before rendering a command.
-- Includes scenario templates for refactors, SDD features, batch work, archaeology, UI audits, and gatekeeper reviews.
+- Turns fuzzy long-running requests into copy-pasteable `/goal` commands.
+- Defines completion through outcomes, scope, and verifiable evidence.
+- Adds `Constraints` and `Stop if` only when they represent material boundaries.
+- Preserves normal repository exploration, tool choice, solution design, task decomposition, testing, retries, and necessary related edits.
+- Keeps the complete final response, including the command, rationale, and Markdown, within 4,000 characters.
+- Includes a token budget only when the user supplied one or explicitly requested a recommendation.
+
+## Core Principle
+
+A goal should define the destination and evidence, not prescribe the implementation path.
+
+- `Scope` identifies the primary work area; it is not an exhaustive file allowlist by default.
+- `Constraints` come only from user instructions, project rules, permissions, safety, compatibility, explicit non-goals, or proven boundaries.
+- `Done when` verifies outcomes and behavior rather than a fixed sequence of steps.
+- `Stop if` is reserved for missing authority, authoritative conflicts, material irreversible risk, or genuinely impossible progress.
+- A failed test or first failed approach normally triggers diagnosis and iteration rather than stopping.
+- Scenario templates are adaptable menus, not checklists to copy verbatim.
+
+Default structure:
+
+```text
+/goal <objective>.
+
+Scope: <primary area and intended outcome>.
+
+[Optional] Constraints:
+  - <material boundary>
+
+Done when:
+  1. <verifiable outcome or artifact>
+
+[Optional] Stop if:
+  - <authority, conflict, irreversible-risk, or impossible-state condition>
+```
 
 ## Install
 
-Clone the repository and copy the skill folder into Codex's skills directory:
+For Codex:
 
 ```bash
 git clone --depth 1 https://github.com/KilimiaoSix/agent-skills.git
 mkdir -p ~/.codex/skills
-cp -R goal-prompt-builder-codex/goal-prompt-builder ~/.codex/skills/
+cp -R agent-skills/skills/goal-prompt-builder ~/.codex/skills/
 ```
 
-Restart Codex after installation.
+To use the skill from Claude Code when drafting Codex `/goal` commands:
+
+```bash
+mkdir -p ~/.claude/skills
+cp -R agent-skills/skills/goal-prompt-builder ~/.claude/skills/
+```
 
 ## Use
-
-Examples:
 
 ```text
 Use $goal-prompt-builder to design a goal for migrating auth from v1 to v2.
 ```
 
-```text
-我要用 /goal 给这个项目新增 Cohere Rerank provider，帮我写一个可审计的 goal。
-```
+## Scenarios
 
-## Repository Layout
-
-```text
-goal-prompt-builder-codex/
-├── README.md
-├── README_CN.md
-├── README_EN.md
-├── LICENSE
-└── goal-prompt-builder/
-    ├── SKILL.md
-    ├── agents/
-    │   └── openai.yaml
-    └── references/
-        ├── examples.md
-        ├── project-types.md
-        └── scenarios.md
-```
+Includes adaptable templates for Refactor, Feature, Batch, Archaeology, UI Audit, Gatekeeper, and Custom work.
 
 ## Attribution
 
-Adapted from `goal-prompt-builder` by win4r:
-
-<https://github.com/win4r/goal-prompt-builder>
-
-The original project is licensed under the MIT License. This Codex adaptation is also released under the MIT License.
+Adapted from win4r's [`goal-prompt-builder`](https://github.com/win4r/goal-prompt-builder) and released under the MIT License.
