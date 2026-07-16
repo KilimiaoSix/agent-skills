@@ -4,6 +4,17 @@ Loaded by `goal-prompt-builder` after the user picks a scenario in Step 2. Each 
 
 Use only the scenario the user picked. Don't blend.
 
+## Global Adaptation Rules
+
+The skeletons below are menus, not literal checklists. These rules override any more rigid wording inside a skeleton:
+
+- Keep the complete final skill response, including Markdown syntax, within 4,000 characters; never exceed this limit.
+- Preserve freedom to inspect, choose tools and implementation, decompose work, test, retry, and edit necessary related files.
+- Keep only constraints grounded in user instructions, project rules, permissions, safety, compatibility, explicit non-goals, or proven boundaries.
+- Prefer outcome evidence over prescribed steps, commit structure, report shape, exact file lists, or tool choices.
+- Include `Stop if` only for genuine authority gaps, requirement conflicts, material irreversible risk, or impossible prerequisites. A failed test or first failed approach should trigger diagnosis and iteration.
+- Omit irrelevant template bullets. An empty optional section should be omitted rather than padded.
+
 ---
 
 ## § Refactor (重构 — 单子系统改造)
@@ -42,9 +53,9 @@ Stop if:
 
 ### Rationale
 - **Scope 必须先于 Constraints**: scope 圈"动什么"，constraints 圈"不动什么"——前者是邀请，后者是边界
-- **Done when 5 项左右最稳**: 少于 3 项 audit 抓不住，多于 8 项模型容易遗漏
+- **Done when 与任务规模匹配**: 小任务可由 1-2 项充分证据证明；独立、可枚举的要求再分别列出
 - **测试命令必须完整**: "测试通过" 是代理信号，"`npx tsc --noEmit && npm test -- src/auth` 退出码 0 + paste summary" 才是证据
-- **Stop if 第 1 条永远是"修改禁区"**: 这是最常见的越界路径
+- **修改禁区只在真实存在时加入**: 用户或项目没有给出禁区时，不要虚构文件白名单
 
 ### Optional token budget guidance
 Use this only when the user explicitly asks for a token budget recommendation.
@@ -290,7 +301,7 @@ Stop if:
 1. 不要硬塞进某个 skeleton
 2. 用 SKILL.md 主体的"5 段式"裸模板
 3. 多花一点时间问 Done when 和 Stop if——这两个是定制 goal 最容易出问题的地方
-4. 至少 3 项 acceptance + 至少 3 项 stop-if，否则不要 render
+4. 使用足以证明完成的 acceptance；只在存在真实停止条件时写 Stop if，不为凑数添加条目
 
 通用裸模板（无场景特化）：
 
@@ -310,8 +321,7 @@ Done when:
 
 Stop if:
   - <mechanical condition>
-  - <mechanical condition>
-  - <mechanical condition>
+  - <mechanical condition, only when material>
 ```
 
 如果用户明确提供或要求 token budget，在 Stop if 之后追加：

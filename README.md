@@ -13,7 +13,7 @@ Personal collection of AI agent skills for Codex and Claude Code. Each skill liv
 | [enforce-engineering-discipline](skills/enforce-engineering-discipline/) | 本地笔记 + 测试先行的工程纪律工作流（TDD、红绿重构、文档同步） |
 | [autonomous-multi-agent-development](skills/autonomous-multi-agent-development/) | 自主多 agent 风格开发工作流：阶段划分、并行 work lane、确认阈值 |
 | [subagent-model-router](skills/subagent-model-router/) | Claude Code 专用：派发子 agent 时按任务复杂度选择 fable/opus/sonnet/haiku |
-| [goal-prompt-builder](skills/goal-prompt-builder/) | 为 Codex CLI 构建审计友好、防虚假完成的 /goal 长任务指令 |
+| [goal-prompt-builder](skills/goal-prompt-builder/) | 为 Codex CLI 构建简洁、可审计且不过度限制模型能力的 /goal 指令 |
 | [smart-search](skills/smart-search/) | 基于 opencli 的搜索路由方法论：源选择、频率控制、汇报格式 |
 
 ### 设计与 UI
